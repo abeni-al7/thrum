@@ -1,4 +1,5 @@
 import type { Field, Motion } from '@thrum/core'
+import { ink } from './ground.ts'
 import type { Reading, View } from './types.ts'
 import { rateOf, type Rate } from './words.ts'
 import { Warp } from './warp.ts'
@@ -56,7 +57,7 @@ export async function saveLoop(reading: Reading, motion: Motion, field: Field, e
     ctx.drawImage(sheet, 0, 0)
     ctx.font = `600 ${Math.round(h / 24)}px "Host Grotesk Variable", sans-serif`
     const box = ctx.measureText(caption).width + h / 20
-    ctx.fillStyle = '#101312'
+    ctx.fillStyle = ink()
     ctx.fillRect(0, h - h / 12, box, h / 12)
     ctx.fillStyle = '#fff'
     ctx.textBaseline = 'middle'

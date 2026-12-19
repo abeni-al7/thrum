@@ -1,5 +1,5 @@
 import { ALL_FORMATS, AudioSampleSink, BlobSource, Input, VideoSampleSink, type InputAudioTrack } from 'mediabunny'
-import { analyse, couldBe, fromRgba, gather, listen, steady, type Cells, type Channel, type Motion } from '@thrum/core'
+import { analyse, couldBe, fromRgba, gather, listen, steady, tones, type Cells, type Channel, type Motion, type Tones } from '@thrum/core'
 import type { Answer, Ask, Done, Task, View } from './types.ts'
 
 // Reads the film, hands every picture to the trackers, and makes sense of what they saw.
@@ -7,6 +7,8 @@ import type { Answer, Ask, Done, Task, View } from './types.ts'
 /** Longer side of the picture that is measured. More pixels cost time and add little: film noise grows as well. */
 const SIDE = 640
 const SHOWN = 1280
+/** Less than this, in pixels, and the camera stood still. */
+const STILL = 0.3
 /** Pictures that may wait for the trackers, so that a long film does not fill the memory. */
 const WAITING = 6
 
@@ -81,21 +83,19 @@ async function read({ film, name, from, seconds }: Ask): Promise<void> {
   const sound = track2 ? await hear(track2, times[0]!, times.at(-1)!).catch(() => undefined) : undefined
   const view = (m: Motion, camera?: Float64Array[]): View => {
     const analysis = analyse(m, camera)
-    const heard = analysis.rhythms.map((r) => (sound && !r.multiple ? listen(sound.samples, sound.rate, couldBe(r.frequency, analysis.rate, 120), r.error).best : undefined))
+    const heard = analysis.rhythms.map((r) => (sound && !r.multiple ? listen(sound, couldBe(r.frequency, analysis.rate, 120), r.error).best : undefined))
     return { motion: m, analysis, sound: heard }
   }
   const still = steady(motion)
-  say(
-    {
-      type: 'reading',
-      reading: { name, from, to, length, hasSound: !!sound, moved: still?.moved ?? 0, plain: view(motion), ...(still ? { steadied: view(still.motion, still.camera) } : {}), picture },
-    },
-    [picture],
-  )
+  const held = !!still && still.moved > STILL
+  const first = held ? view(still.motion, still.camera) : view(motion)
+  say({ type: 'reading', reading: { name, from, to, length, hasSound: !!sound, held, canHold: !!still, view: first, picture } }, [picture])
+  // The other way of measuring is seldom asked for, so nobody has to wait for it.
+  if (still) say({ type: 'other', view: held ? view(motion) : view(still.motion, still.camera) })
 }
 
 /** The sound of the same seconds, both sides of a stereo film mixed. */
-async function hear(track: InputAudioTrack, from: number, to: number): Promise<{ samples: Float32Array; rate: number } | undefined> {
+async function hear(track: InputAudioTrack, from: number, to: number): Promise<Tones | undefined> {
   if (!(await track.canDecode())) return undefined
   const rate = track.sampleRate
   const samples = new Float32Array(Math.round((to - from) * rate))
@@ -112,7 +112,7 @@ async function hear(track: InputAudioTrack, from: number, to: number): Promise<{
     }
     part.close()
   }
-  return loud > 1e-4 ? { samples, rate } : undefined
+  return loud > 1e-4 ? tones(samples, rate) : undefined
 }
 
 function join(parts: Float32Array[]): Float32Array {

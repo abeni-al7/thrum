@@ -24,7 +24,7 @@ export function Trace({ motion, cell, label }: { motion: Motion; cell: number; l
         <path d={path} vectorEffect="non-scaling-stroke" />
       </svg>
       <figcaption>
-        {label}, {(motion.times.at(-1)! - motion.times[0]!).toFixed(0)} seconds. It went {most < 1 ? most.toPrecision(2) : most.toFixed(1)} pixels from its middle at most.
+        {label}, {(motion.times.at(-1)! - motion.times[0]!).toFixed(0)} seconds. It went {most < 1 ? most.toPrecision(2) : most.toFixed(1)} pixels from its middle at most. That is all its movement together, not only this rhythm.
       </figcaption>
     </figure>
   )

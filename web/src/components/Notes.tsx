@@ -34,20 +34,30 @@ export function Notes({ rhythm, analysis, rate, base, verdict, hasSound, others,
         </p>
       )}
       {rate.by !== 'sound' && verdict && <p>The sound of the film has the same rhythm.</p>}
+      {rate.by === 'person' && (
+        <p className="strong">
+          You chose this rate. The film shows {seen}, and looks the same for both.
+        </p>
+      )}
       {rate.by !== 'sound' && !verdict && (
-        <details>
-          <summary>It could also be faster</summary>
-          <p>
-            {hasSound ? 'The sound does not settle it. ' : 'There is no sound to ask. '}A film of {pictures} pictures a second looks the same for each of these. If you know which one is true, choose it. If not, film it again with another number of pictures a second: only the true rate stays.
-          </p>
-          <div role="group" aria-label="Possible rates">
-            {others.slice(0, 7).map((f) => (
-              <button key={f} aria-pressed={Math.abs(f - rate.frequency) < 1e-6} onClick={() => onPick(f)}>
-                {hertz(f, Math.max(rhythm.error, 0.05))}
-              </button>
-            ))}
-          </div>
-        </details>
+        <div className="other">
+          {rate.by === 'picture' && (
+            <p>
+              A film of {pictures} pictures a second cannot tell {seen} from {hertz(others[1]!, Math.max(rhythm.error, 0.05))} or faster. {hasSound ? 'The sound does not settle it.' : 'There is no sound to ask.'}
+            </p>
+          )}
+          <details>
+            <summary>Choose another rate</summary>
+            <p>If you know which one is true, choose it. If not, film it again with another number of pictures a second: only the true rate stays.</p>
+            <div role="group" aria-label="Possible rates">
+              {others.slice(0, 7).map((f) => (
+                <button key={f} aria-pressed={Math.abs(f - rate.frequency) < 1e-6} onClick={() => onPick(f)}>
+                  {hertz(f, Math.max(rhythm.error, 0.05))}
+                </button>
+              ))}
+            </div>
+          </details>
+        </div>
       )}
       {rhythm.doubts.includes('light') && <p>The brightness changes in step as well. So this may be a lamp, a display, or something that turns, and not a part that shakes.</p>}
       {rhythm.doubts.includes('camera') && <p>The camera swung at this rate too. Put it down and film again to be sure.</p>}

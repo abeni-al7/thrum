@@ -1,4 +1,4 @@
-import type { Answer, Ask, Reading } from './types.ts'
+import type { Answer, Ask, Reading, View } from './types.ts'
 
 /** Seconds that are measured if nobody says otherwise: enough for a sharp answer, short enough to wait for. */
 export const SECONDS = 12
@@ -9,7 +9,7 @@ export interface Progress {
   counting: boolean
 }
 
-export function readFilm(ask: Ask, onProgress: (p: Partial<Progress>) => void): { result: Promise<Reading>; stop: () => void } {
+export function readFilm(ask: Ask, onProgress: (p: Partial<Progress>) => void, onOther: (v: View) => void): { result: Promise<Reading>; stop: () => void } {
   const worker = new Worker(new URL('./read.worker.ts', import.meta.url), { type: 'module' })
   const result = new Promise<Reading>((done, fail) => {
     worker.onerror = () => fail(new Error('The film could not be measured. Load the page again and try once more.'))
@@ -17,9 +17,12 @@ export function readFilm(ask: Ask, onProgress: (p: Partial<Progress>) => void): 
       if (data.type === 'picture') onProgress({ picture: data.picture })
       else if (data.type === 'progress') onProgress({ share: data.done / data.all })
       else if (data.type === 'counting') onProgress({ share: 1, counting: true })
-      else {
+      else if (data.type === 'reading') {
+        done(data.reading)
+        if (!data.reading.canHold) worker.terminate()
+      } else {
         worker.terminate()
-        if (data.type === 'reading') done(data.reading)
+        if (data.type === 'other') onOther(data.view)
         else fail(new Error(data.why))
       }
     }

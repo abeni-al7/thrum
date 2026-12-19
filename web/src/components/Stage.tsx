@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { swing, type Field, type Motion } from '@thrum/core'
 import type { Reading } from '../lib/types.ts'
 import { Warp } from '../lib/warp.ts'
@@ -23,14 +23,18 @@ interface Props {
   onPlace: (cell: number) => void
   ruler: Point[] | undefined
   onRuler: (p: Point) => void
+  onRulerEnd: () => void
 }
 
 /** One swing takes this long in the loop, however fast the thing is. */
 const LOOP = 1.4
 
-export function Stage({ reading, film, motion, field, seen, enlarge, mode, running, clock, where, place, onPlace, ruler, onRuler }: Props) {
+export function Stage({ reading, film, motion, field, seen, enlarge, mode, running, clock, where, place, onPlace, ruler, onRuler, onRulerEnd }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const over = useRef<SVGSVGElement>(null)
+  /** Where the next end of the ruler would go, for those who use the keyboard. */
+  const [cursor, setCursor] = useState<Point>()
   const [warp, setWarp] = useState<Warp | 'none'>()
   const { width, height } = motion
   const start = motion.times[0]!
@@ -84,7 +88,13 @@ export function Stage({ reading, film, motion, field, seen, enlarge, mode, runni
     else v.pause()
   }, [mode, running, url])
 
-  const spot = (e: PointerEvent): Point => {
+  const setting = !!ruler && ruler.length < 2
+  useEffect(() => {
+    if (!setting) return setCursor(undefined)
+    over.current?.focus({ preventScroll: true })
+  }, [setting])
+
+  const spot = (e: MouseEvent): Point => {
     const r = canvas.current!.getBoundingClientRect()
     return { x: ((e.clientX - r.left) / r.width) * width, y: ((e.clientY - r.top) / r.height) * height }
   }
@@ -100,24 +110,37 @@ export function Stage({ reading, film, motion, field, seen, enlarge, mode, runni
   }
 
   const { x, y, step, columns } = motion.cells
+  const press = (e: KeyboardEvent) => {
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+    if (!setting) {
+      if (!way) return
+      e.preventDefault()
+      return move(way[0]! + way[1]! * columns)
+    }
+    if (e.key === 'Escape') return onRulerEnd()
+    const now = cursor ?? { x: width / 2, y: height / 2 }
+    const far = e.shiftKey ? 1 : 8
+    if (way) setCursor({ x: Math.max(0, Math.min(width, now.x + way[0]! * far)), y: Math.max(0, Math.min(height, now.y + way[1]! * far)) })
+    else if (e.key === 'Enter' || e.key === ' ') {
+      setCursor(now)
+      onRuler(now)
+    } else return
+    e.preventDefault()
+  }
   return (
     <div className="stage" style={{ aspectRatio: `${width} / ${height}` }}>
-      <canvas ref={canvas} role="img" aria-label={`The picture with this movement enlarged ${enlarge} times`} />
+      <canvas ref={canvas} role="img" aria-label={enlarge === 1 ? 'The picture with this movement, not enlarged' : `The picture with this movement enlarged ${enlarge} times`} />
       {url && <video ref={video} src={url} muted playsInline loop aria-hidden="true" />}
       {warp === 'none' && <p className="nogl">This browser cannot draw the enlarged picture. The numbers are right all the same.</p>}
       <svg
+        ref={over}
         viewBox={`0 0 ${width} ${height}`}
-        className={ruler ? 'over ruler' : 'over'}
+        className="over"
         tabIndex={0}
         role="application"
-        aria-label="Choose a place in the picture. Use the arrow keys."
-        onPointerDown={(e) => (ruler ? onRuler(spot(e)) : onPlace(nearest(spot(e))))}
-        onKeyDown={(e) => {
-          const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key]
-          if (by === undefined) return
-          e.preventDefault()
-          move(by)
-        }}
+        aria-label={setting ? 'Set the ends of a known length. Arrow keys move, Enter sets an end, Escape stops.' : 'Choose a place in the picture. Use the arrow keys.'}
+        onClick={(e) => (setting ? onRuler(spot(e)) : onPlace(nearest(spot(e))))}
+        onKeyDown={press}
       >
         {where &&
           Array.from(x, (_, c) => {
@@ -125,6 +148,7 @@ export function Stage({ reading, film, motion, field, seen, enlarge, mode, runni
             return s > 0.04 ? <circle key={c} cx={x[c]} cy={y[c]} r={(0.12 + 0.36 * Math.sqrt(s)) * step} className="dot" /> : null
           })}
         {place !== undefined && <rect x={x[place]! - 11.5} y={y[place]! - 11.5} width="23" height="23" className="place" />}
+        {cursor && setting && <path className="cursor" d={`M${cursor.x - 12} ${cursor.y}h24M${cursor.x} ${cursor.y - 12}v24`} />}
         {ruler?.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r="4" className="end" />)}
         {ruler?.length === 2 && <line x1={ruler[0]!.x} y1={ruler[0]!.y} x2={ruler[1]!.x} y2={ruler[1]!.y} className="length" />}
       </svg>

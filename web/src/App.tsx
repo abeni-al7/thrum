@@ -3,39 +3,46 @@ import { Measuring } from './components/Measuring.tsx'
 import { Result } from './components/Result.tsx'
 import { Start } from './components/Start.tsx'
 import { example, readFilm, SECONDS, type Progress } from './lib/open.ts'
-import type { Ask, Reading } from './lib/types.ts'
+import type { Ask, Reading, View } from './lib/types.ts'
 
-type State = { at: 'start'; error?: string } | { at: 'measuring'; name: string; progress: Progress } | { at: 'result'; reading: Reading; film: Blob }
+type State = { at: 'start'; error?: string } | { at: 'measuring'; name: string; progress: Progress } | { at: 'result'; reading: Reading; film: Blob; other?: View }
 
 export function App() {
   const [state, setState] = useState<State>({ at: 'start' })
   const stop = useRef<() => void>(undefined)
+  /** Counts every start and stop, so that an example which arrives too late is left alone. */
+  const run = useRef(0)
 
   const measure = useCallback(async (ask: Ask) => {
     stop.current?.()
+    const mine = ++run.current
     setState({ at: 'measuring', name: ask.name, progress: { share: 0, counting: false } })
-    const { result, stop: halt } = readFilm(ask, (p) => setState((s) => (s.at === 'measuring' ? { ...s, progress: { ...s.progress, ...p } } : s)))
+    const { result, stop: halt } = readFilm(ask, (p) => setState((s) => (s.at === 'measuring' ? { ...s, progress: { ...s.progress, ...p } } : s)), (other) => run.current === mine && setState((s) => (s.at === 'result' ? { ...s, other } : s)))
     stop.current = halt
     try {
-      setState({ at: 'result', reading: await result, film: ask.film })
+      const reading = await result
+      if (run.current === mine) setState({ at: 'result', reading, film: ask.film })
     } catch (e) {
-      setState({ at: 'start', error: (e as Error).message })
+      if (run.current === mine) setState({ at: 'start', error: (e as Error).message })
     }
   }, [])
 
   const open = useCallback((film: File) => void measure({ film, name: film.name, from: 0, seconds: SECONDS }), [measure])
   const openExample = useCallback(
     async (file: string, title: string) => {
+      const mine = ++run.current
       setState({ at: 'measuring', name: title, progress: { share: 0, counting: false } })
       try {
-        await measure({ film: await example(file), name: title, from: 0, seconds: SECONDS })
+        const film = await example(file)
+        if (run.current === mine) await measure({ film, name: title, from: 0, seconds: SECONDS })
       } catch (e) {
-        setState({ at: 'start', error: (e as Error).message })
+        if (run.current === mine) setState({ at: 'start', error: (e as Error).message })
       }
     },
     [measure],
   )
   const back = useCallback(() => {
+    run.current++
     stop.current?.()
     setState({ at: 'start' })
   }, [])
@@ -63,6 +70,7 @@ export function App() {
       <Result
         key={`${state.reading.name} ${state.reading.from} ${state.reading.to}`}
         reading={state.reading}
+        other={state.other}
         film={state.film}
         onBack={back}
         onPart={(from) => void measure({ film: state.film, name: state.reading.name, from, seconds: SECONDS })}

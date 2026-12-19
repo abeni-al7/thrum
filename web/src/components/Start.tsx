@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { setGround } from '../lib/ground.ts'
 import { EXAMPLES } from '../lib/open.ts'
 
 export function Start({ error, onFilm, onExample }: { error?: string | undefined; onFilm: (f: File) => void; onExample: (file: string, title: string) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   useEffect(() => {
-    document.documentElement.dataset.ground = 'green'
+    setGround('green')
   }, [])
   return (
     <main className="start" onDragEnter={() => setOver(true)} onDragLeave={(e) => e.currentTarget === e.target && setOver(false)} onDrop={() => setOver(false)}>
@@ -40,7 +41,7 @@ export function Start({ error, onFilm, onExample }: { error?: string | undefined
         <button className="main" onClick={() => input.current?.click()}>
           Open a film
         </button>
-        <p className="aside">Five to twelve seconds are enough. Or drop the file anywhere on the page. It stays on your device.</p>
+        <p className="aside">Five to twelve seconds are enough. It stays on your device.<span className="drop"> You can also drop the file anywhere on the page.</span></p>
       </section>
       <section className="examples" aria-labelledby="examples-title">
         <h2 id="examples-title">Or look at one of these</h2>
@@ -71,7 +72,7 @@ export function Start({ error, onFilm, onExample }: { error?: string | undefined
   )
 }
 
-/** The poster on the first page: bars in strict progression, each step a fifth closer than the last. They sway once, then rest. */
+/** The poster on the first page: bars in strict progression, each step a fifth closer than the last. They sway a few times, each by half its gap, and rest. */
 function Progression() {
   const bars: [number, number][] = []
   for (let x = 0, w = 150; x < 1000 && w > 2; w *= 0.82) {
@@ -81,7 +82,7 @@ function Progression() {
   return (
     <svg className="progression" viewBox="0 0 830 100" preserveAspectRatio="none" aria-hidden="true">
       {bars.map(([x, w], i) => (
-        <rect key={i} x={x} y="0" width={w} height="100" style={{ animationDuration: `${1.6 * 0.82 ** i + 0.12}s`, animationIterationCount: Math.round(3 / (1.6 * 0.82 ** i + 0.12)) }} />
+        <rect key={i} x={x} y="0" width={w} height="100" style={{ '--far': `${w * 0.45}px`, animationDuration: `${w > 8 ? 1.6 : 0.8}s` } as CSSProperties} />
       ))}
     </svg>
   )

@@ -16,10 +16,11 @@ export interface Reading {
   /** Length of the whole film. */
   length: number
   hasSound: boolean
-  /** How far the camera moved, in measured pixels. */
-  moved: number
-  plain: View
-  steadied?: View
+  /** Did the camera move? Then `view` is measured against the still part of the scene. */
+  held: boolean
+  /** Is there enough in the picture to take the camera's movement out? */
+  canHold: boolean
+  view: View
   /** The first picture, at up to 1280 pixels. */
   picture: ImageBitmap
 }
@@ -36,6 +37,8 @@ export type Answer =
   | { type: 'progress'; done: number; all: number }
   | { type: 'counting' }
   | { type: 'reading'; reading: Reading }
+  /** Measured the other way: with the camera's movement if `held`, without it if not. */
+  | { type: 'other'; view: View }
   | { type: 'failed'; why: string }
 
 export type Task = { type: 'first'; width: number; height: number; data: Float32Array; rows: [number, number] } | { type: 'frame'; n: number; data: Float32Array }

@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T13:13:37Z",
+  "title": "Design System: Thrum",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101312",
+        "tonalRamp": [
+          "oklch(15% 0.002 174)",
+          "oklch(27% 0.003 174)",
+          "oklch(38% 0.004 174)",
+          "oklch(50% 0.005 174)",
+          "oklch(61% 0.005 174)",
+          "oklch(73% 0.005 174)",
+          "oklch(84% 0.003 174)",
+          "oklch(95% 0.001 174)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Poster Green",
+        "canonical": "#35b57f",
+        "tonalRamp": [
+          "oklch(15% 0.048 161)",
+          "oklch(27% 0.075 161)",
+          "oklch(38% 0.103 161)",
+          "oklch(50% 0.123 161)",
+          "oklch(61% 0.137 161)",
+          "oklch(73% 0.123 161)",
+          "oklch(84% 0.082 161)",
+          "oklch(95% 0.034 161)"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "canonical": "#ff7a59",
+        "tonalRamp": [
+          "oklch(15% 0.059 35)",
+          "oklch(27% 0.093 35)",
+          "oklch(38% 0.127 35)",
+          "oklch(50% 0.153 35)",
+          "oklch(61% 0.170 35)",
+          "oklch(73% 0.153 35)",
+          "oklch(84% 0.102 35)",
+          "oklch(95% 0.042 35)"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "#63b3ea",
+        "tonalRamp": [
+          "oklch(15% 0.039 241)",
+          "oklch(27% 0.062 241)",
+          "oklch(38% 0.084 241)",
+          "oklch(50% 0.101 241)",
+          "oklch(61% 0.112 241)",
+          "oklch(73% 0.101 241)",
+          "oklch(84% 0.067 241)",
+          "oklch(95% 0.028 241)"
+        ]
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "canonical": "#f0b429",
+        "tonalRamp": [
+          "oklch(15% 0.055 83)",
+          "oklch(27% 0.086 83)",
+          "oklch(38% 0.117 83)",
+          "oklch(50% 0.140 83)",
+          "oklch(61% 0.156 83)",
+          "oklch(73% 0.140 83)",
+          "oklch(84% 0.093 83)",
+          "oklch(95% 0.039 83)"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#b7a0f2",
+        "tonalRamp": [
+          "oklch(15% 0.041 296)",
+          "oklch(27% 0.065 296)",
+          "oklch(38% 0.088 296)",
+          "oklch(50% 0.106 296)",
+          "oklch(61% 0.118 296)",
+          "oklch(73% 0.106 296)",
+          "oklch(84% 0.071 296)",
+          "oklch(95% 0.029 296)"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Pink",
+        "canonical": "#ff9dc0",
+        "tonalRamp": [
+          "oklch(15% 0.043 357)",
+          "oklch(27% 0.068 357)",
+          "oklch(38% 0.092 357)",
+          "oklch(50% 0.111 357)",
+          "oklch(61% 0.123 357)",
+          "oklch(73% 0.111 357)",
+          "oklch(84% 0.074 357)",
+          "oklch(95% 0.031 357)"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime",
+        "canonical": "#c2d644",
+        "tonalRamp": [
+          "oklch(15% 0.058 117)",
+          "oklch(27% 0.092 117)",
+          "oklch(38% 0.125 117)",
+          "oklch(50% 0.150 117)",
+          "oklch(61% 0.167 117)",
+          "oklch(73% 0.150 117)",
+          "oklch(84% 0.100 117)",
+          "oklch(95% 0.042 117)"
+        ]
+      },
+      "aqua": {
+        "role": "secondary",
+        "displayName": "Aqua",
+        "canonical": "#45c8c6",
+        "tonalRamp": [
+          "oklch(15% 0.039 194)",
+          "oklch(27% 0.062 194)",
+          "oklch(38% 0.084 194)",
+          "oklch(50% 0.101 194)",
+          "oklch(61% 0.112 194)",
+          "oklch(73% 0.101 194)",
+          "oklch(84% 0.067 194)",
+          "oklch(95% 0.028 194)"
+        ]
+      },
+      "sand": {
+        "role": "secondary",
+        "displayName": "Sand",
+        "canonical": "#d8c08c",
+        "tonalRamp": [
+          "oklch(15% 0.026 86)",
+          "oklch(27% 0.040 86)",
+          "oklch(38% 0.055 86)",
+          "oklch(50% 0.066 86)",
+          "oklch(61% 0.073 86)",
+          "oklch(73% 0.066 86)",
+          "oklch(84% 0.044 86)",
+          "oklch(95% 0.018 86)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#a4e3bd",
+        "tonalRamp": [
+          "oklch(15% 0.029 158)",
+          "oklch(27% 0.046 158)",
+          "oklch(38% 0.062 158)",
+          "oklch(50% 0.075 158)",
+          "oklch(61% 0.083 158)",
+          "oklch(73% 0.075 158)",
+          "oklch(84% 0.050 158)",
+          "oklch(95% 0.021 158)"
+        ]
+      },
+      "steel": {
+        "role": "secondary",
+        "displayName": "Steel",
+        "canonical": "#a8b9cc",
+        "tonalRamp": [
+          "oklch(15% 0.012 251)",
+          "oklch(27% 0.018 251)",
+          "oklch(38% 0.025 251)",
+          "oklch(50% 0.030 251)",
+          "oklch(61% 0.033 251)",
+          "oklch(73% 0.030 251)",
+          "oklch(84% 0.020 251)",
+          "oklch(95% 0.008 251)"
+        ]
+      },
+      "clay": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "#dc9c7c",
+        "tonalRamp": [
+          "oklch(15% 0.031 47)",
+          "oklch(27% 0.049 47)",
+          "oklch(38% 0.067 47)",
+          "oklch(50% 0.080 47)",
+          "oklch(61% 0.089 47)",
+          "oklch(73% 0.080 47)",
+          "oklch(84% 0.053 47)",
+          "oklch(95% 0.022 47)"
+        ]
+      },
+      "plain": {
+        "role": "neutral",
+        "displayName": "Plain Grey",
+        "canonical": "#dfe4e1",
+        "tonalRamp": [
+          "oklch(15% 0.002 160)",
+          "oklch(27% 0.004 160)",
+          "oklch(38% 0.005 160)",
+          "oklch(50% 0.006 160)",
+          "oklch(61% 0.007 160)",
+          "oklch(73% 0.006 160)",
+          "oklch(84% 0.004 160)",
+          "oklch(95% 0.002 160)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The number of the rhythm on its poster."
+      },
+      "display-long": {
+        "displayName": "Display, long",
+        "purpose": "The same number when it has more than five characters."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "The word thrum on the first page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The unit under the number."
+      },
+      "poster-number": {
+        "displayName": "Poster number",
+        "purpose": "The number on a small poster."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, and the name of the film while it is measured."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under the name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button text and the summary that opens more rates."
+      },
+      "aside": {
+        "displayName": "Aside",
+        "purpose": "Captions, credits and the small print of the measurement."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "loop",
+        "value": "1.4s a swing, sine, endless",
+        "purpose": "The enlarged picture, with the bars of one second in step. Can be stopped. Starts stopped when less motion is asked for."
+      },
+      {
+        "name": "progress-rise",
+        "value": "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "One of fifty bars rising while a film is measured. None when less motion is asked for."
+      },
+      {
+        "name": "example-frame",
+        "value": "outline-width 0.15s",
+        "purpose": "The ink frame around an example on hover. None when less motion is asked for."
+      },
+      {
+        "name": "first-page-sway",
+        "value": "ease-in-out alternate, about 3s in all",
+        "purpose": "The bars of the first page move and then rest. None when less motion is asked for."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "Leads its group: open, play or stop, use, save.",
+      "html": "<button class=\"ds-main\">Save the enlarged loop</button>",
+      "css": ".ds-main { min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 2px solid var(--ink); border-radius: 0; font-size: 1rem; font-weight: 650; line-height: 1.45; cursor: pointer; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); background: var(--ink); color: var(--paper); } .ds-main:hover:not(:disabled) { background: var(--paper); color: var(--ink); } .ds-main:disabled { cursor: default; opacity: 0.6; } .ds-main:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Everything of second rank.",
+      "html": "<button class=\"ds-plain\">Open another film</button>",
+      "css": ".ds-plain { min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 2px solid var(--ink); border-radius: 0; font-size: 1rem; font-weight: 650; line-height: 1.45; cursor: pointer; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); background: transparent; } .ds-plain:hover { background: var(--paper); } .ds-plain:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Choices",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "Other possible rates, or overtones. The chosen one is ink.",
+      "html": "<div class=\"ds-choices\" role=\"group\" aria-label=\"Overtones\"><button aria-pressed=\"true\">1×</button><button aria-pressed=\"false\">2×</button><button aria-pressed=\"false\">3×</button></div>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-choices button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.6rem; border: 2px solid var(--ink); border-radius: 0; background: transparent; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-choices button:hover { background: var(--paper); } .ds-choices button[aria-pressed='true'] { background: var(--ink); color: var(--paper); } .ds-choices button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Switch Of Two",
+      "kind": "input",
+      "description": "Two views of one thing within one border.",
+      "html": "<fieldset class=\"ds-pair\"><label><input type=\"radio\" name=\"ds-mode\" checked><span>One swing, slowly</span></label><label><input type=\"radio\" name=\"ds-mode\"><span>The film itself</span></label></fieldset>",
+      "css": ".ds-pair { display: inline-flex; margin: 0; padding: 0; border: 2px solid var(--ink); position: relative; font-size: 1rem; font-weight: 600; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-pair input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-pair span { display: flex; align-items: center; min-height: 2.5rem; padding: 0 0.9rem; cursor: pointer; } .ds-pair input:not(:checked) + span:hover { background: var(--paper); } .ds-pair input:checked + span { background: var(--ink); color: var(--paper); } .ds-pair input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "description": "A square that holds a smaller one when checked.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked>Mark what moves</label>",
+      "css": ".ds-check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 1rem; font-weight: 550; cursor: pointer; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-check input { appearance: none; width: 1.35rem; height: 1.35rem; margin: 0; flex: none; border: 2px solid var(--ink); background: transparent; cursor: pointer; } .ds-check input:checked { background: var(--ink); box-shadow: inset 0 0 0 4px var(--ground); } .ds-check input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Slider",
+      "kind": "input",
+      "description": "An upright bar on a line, with its value written above.",
+      "html": "<label class=\"ds-slide\"><span>Enlarged 5 times</span><input type=\"range\" min=\"0\" max=\"9\" value=\"2\" aria-label=\"Enlargement\"></label>",
+      "css": ".ds-slide { display: grid; gap: 0.125rem; max-width: 18rem; font-size: 1rem; font-weight: 550; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-slide input { appearance: none; width: 100%; height: 1.5rem; margin: 0; background: transparent; cursor: pointer; } .ds-slide input::-webkit-slider-runnable-track { height: 2px; background: var(--ink); } .ds-slide input::-moz-range-track { height: 2px; background: var(--ink); } .ds-slide input::-webkit-slider-thumb { appearance: none; width: 0.875rem; height: 1.75rem; margin-top: calc(1px - 0.875rem); background: var(--ink); border: 0; border-radius: 0; } .ds-slide input::-moz-range-thumb { width: 0.875rem; height: 1.75rem; background: var(--ink); border: 0; border-radius: 0; } .ds-slide input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A short value with its label at the left.",
+      "html": "<label class=\"ds-field\">Length in millimetres<input inputmode=\"decimal\" value=\"120\"></label>",
+      "css": ".ds-field { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-field input { width: 6rem; min-height: 2.75rem; padding: 0 0.5rem; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); font: inherit; color: inherit; box-sizing: border-box; } .ds-field input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Small Posters",
+      "kind": "nav",
+      "refersTo": "small-poster",
+      "description": "The way from one rhythm to the next. The open one has an ink upper part.",
+      "html": "<nav class=\"ds-others\" aria-label=\"Rhythms in this film\"><button aria-current=\"true\" style=\"--ground: var(--green)\"><strong>22.8</strong><span>4.6 pixels</span><i class=\"ds-fast\"></i></button><button style=\"--ground: var(--coral)\"><strong>2.39</strong><span>1.6 pixels</span><i class=\"ds-slow\"></i></button></nav>",
+      "css": ".ds-others { display: grid; grid-template-columns: repeat(2, 9.5rem); gap: 1rem; } .ds-others button { display: grid; gap: 0.125rem; padding: 0.75rem 0.75rem 0; border: 2px solid var(--ink); border-radius: 0; background: var(--ground); text-align: left; overflow: hidden; font-size: 1rem; font-weight: 450; line-height: 1.45; cursor: pointer; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-others strong { font-size: 2.25rem; font-weight: 700; line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; } .ds-others i { display: block; height: 4.5rem; margin: 0.625rem -0.75rem 0; border-top: 2px solid var(--ink); } .ds-fast { background: repeating-linear-gradient(90deg, var(--ink) 0 2.19298%, var(--paper) 2.19298% 4.38596%); } .ds-slow { background: repeating-linear-gradient(90deg, var(--ink) 0 20.9205%, var(--paper) 20.9205% 41.841%); } .ds-others button:hover { background: var(--paper); } .ds-others button[aria-current='true'] { background: var(--ink); color: var(--ground); } .ds-others button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "One Second",
+      "kind": "custom",
+      "description": "The signature: one second as wide as the page, a bar for each swing. Shown at rest; in the app it is a canvas that sways with the film.",
+      "html": "<figure class=\"ds-second\"><div role=\"img\" aria-label=\"11.87 bars, one for each swing in a second\"></div><figcaption>One second. There is a bar for every swing in it.</figcaption></figure>",
+      "css": ".ds-second { margin: 0; border-block: 2px solid var(--ink); background: var(--paper); font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); } .ds-second div { height: 7.5rem; background: repeating-linear-gradient(90deg, var(--ink) 0 4.2123%, var(--paper) 4.2123% 8.4246%); } .ds-second figcaption { padding: 0.375rem clamp(1rem, 3.2vw, 3rem); border-top: 2px solid var(--ink); background: var(--ground); font-size: 0.9375rem; font-weight: 450; line-height: 1.45; }"
+    },
+    {
+      "name": "Message",
+      "kind": "custom",
+      "refersTo": "message",
+      "description": "Says what is wrong and what can be done. It has no colour of its own.",
+      "html": "<p class=\"ds-error\" role=\"alert\">This is not a film that can be read here. MP4, MOV, WebM and MKV work.</p>",
+      "css": ".ds-error { margin: 0; max-width: 66ch; padding: 0.75rem 1rem; border: 2px solid var(--ink); background: var(--paper); font-size: 1rem; font-weight: 550; line-height: 1.45; font-family: 'Host Grotesk Variable', sans-serif; color: var(--ink); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One poster for each rhythm",
+    "overview": "Thrum looks like the Swiss concert posters of the 1950s. One flat colour covers the whole page, black and white bars run across it, and a large grotesque stands at the left edge. A rhythm found in a film gets a poster of its own: its number, the film hung beside it, and its bars below. The other rhythms wait as small posters and are one step away. Choosing one repaints the page.\n\nThe bars are the signature, and they carry a fact. One second is as wide as the page, with one bar for each swing in it. Slow and fast things therefore look as different as they are, without a scale to read. In the enlarged loop, the bars sway at the same place in the wave as the picture above them.\n\nIt is a tool, so the poster never gets in the way of the reading. The number comes first, then how sure it is, then what speaks against it. Controls are plain, square and worded. The film is the only place with shading, texture and many colours.",
+    "keyCharacteristics": [
+      "One flat ground for the whole page, changed with the rhythm.",
+      "Ink and white for everything else.",
+      "The number at monumental size, with its doubts written out beside the film.",
+      "Bars that can be counted.",
+      "One type family, set flush left.",
+      "Two-pixel ink lines, square corners, no shadows on the page."
+    ],
+    "rules": [
+      {
+        "name": "The One Ground Rule",
+        "body": "The page has one ground at a time and all of it takes that colour, the bar of a phone browser included. Other grounds appear only on the small posters of other rhythms. Overtones keep the ground of the rhythm they belong to.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Ground Rule",
+        "body": "Text on a ground is ink. The lowest contrast is 7.2 to 1, on green. White text stands only on ink: on the grounds it reaches 2.6 to 1 at best.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Is Never Alone Rule",
+        "body": "A ground tells rhythms apart only together with the number and the bars. Errors and doubts have no colour of their own. They are told in words, with a white panel or a line.",
+        "section": "colors"
+      },
+      {
+        "name": "The Number First Rule",
+        "body": "Nothing on a poster comes near the size of its number. The unit stands under it, and the minute rate with its doubt comes next.",
+        "section": "typography"
+      },
+      {
+        "name": "The Open Point Rule",
+        "body": "The decimal point of a large number has a little extra room on both sides (0.03em). 2.39 must not be read as 239.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lower Case Name Rule",
+        "body": "Only the name is set in lower case, where it stands as the wordmark. Everything else is in sentence case, and Thrum has its capital within a sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flush Left Rule",
+        "body": "Headings, text, films and groups of controls start at the left of their column. Empty room falls to the right. The largest type is drawn back by about 0.04em so that its stem meets the margin.",
+        "section": "layout"
+      },
+      {
+        "name": "The Full Width Second Rule",
+        "body": "The bars of the chosen rhythm always run from one side of the window to the other. Their width is the second, so it never gets a margin.",
+        "section": "layout"
+      },
+      {
+        "name": "The Square Rule",
+        "body": "Interface parts have no radius. Something round on the screen is a measurement or a part of the film.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set the ground of the whole page through the one ground property, and the colour of the browser bar with it.",
+      "Do take grounds in their given order, so that the first rhythm is always green.",
+      "Do keep text on a ground in ink, and put white text only on ink.",
+      "Do draw one bar for each swing in a second, with bar and gap equally wide.",
+      "Do write the doubt of a number and the factor of an enlargement in words, next to what they concern.",
+      "Do show a chosen state by filling with ink, and hover on what is not chosen by filling with white.",
+      "Do keep framed buttons, fields and checkbox rows at least 2.75rem high, and give every control the same three-pixel focus outline.",
+      "Do let the moving picture be stopped, and let it stand still at first for people who ask for less motion."
+    ],
+    "donts": [
+      "Don't put a second ground on the page, except on the small posters.",
+      "Don't give errors, warnings or doubts a colour of their own.",
+      "Don't round corners, add shadows or lay gradients over the ground.",
+      "Don't centre headings, text or the film on the page.",
+      "Don't add a second typeface, or set labels in capitals.",
+      "Don't let bars stand for something that cannot be counted. The progression on the first page is the only decoration of this kind.",
+      "Don't let more than the film and its bars move once a result is open."
+    ]
+  }
+}
