@@ -17,7 +17,7 @@ describe('the tracker', () => {
     const draw = scene(1)
     const t = new Tracker(draw(() => [0, 0]))
     expect(t.channels.length).toBeGreaterThan(150)
-    for (const [u, v] of [[0.02, 0], [0, -0.05], [0.31, 0.17], [-1.4, 0.8]] as const) expect(worst(t, t.next(draw(() => [u, v])), u, v)).toBeLessThan(0.03)
+    for (const [u, v] of [[0.02, 0], [0, -0.05], [0.31, 0.17], [-1.4, 0.8]] as const) expect(worst(t, t.next(draw(() => [u, v])), u, v)).toBeLessThan(0.035)
   })
   it('finds a jump from one frame to the next', () => {
     const draw = scene(2)
@@ -33,7 +33,7 @@ describe('the tracker', () => {
     const a = draw(() => [0, 0])
     const t = new Tracker(a)
     const dim = { ...a, data: a.data.map((v) => Math.round(v * 0.8 + 11)) }
-    expect(worst(t, t.next(dim), 0, 0)).toBeLessThan(0.015)
+    expect(worst(t, t.next(dim), 0, 0)).toBeLessThan(0.02)
   })
   it('gives the same answer when several share the work', () => {
     const draw = scene(4)

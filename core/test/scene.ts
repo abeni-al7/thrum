@@ -5,7 +5,13 @@ import { grey, type Grey } from '../src/index.ts'
 /** A smooth picture that can be drawn at any shift: many waves over one another. */
 export function scene(seed: number, width = 320, height = 200) {
   let s = seed
-  const roll = () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
+  // A good generator: with a poor one the noise of one frame repeats in the next, and that is a rhythm too.
+  const roll = () => {
+    s = (s + 0x6d2b79f5) >>> 0
+    let t = Math.imul(s ^ (s >>> 15), 1 | s)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
+  }
   const waves = Array.from({ length: 40 }, () => {
     const [long, angle] = [10 + roll() * 70, roll() * Math.PI * 2]
     return [(Math.cos(angle) * 2 * Math.PI) / long, (Math.sin(angle) * 2 * Math.PI) / long, roll() * 7, long * (0.1 + roll() * 0.3)] as const

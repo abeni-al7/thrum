@@ -19,8 +19,15 @@ export interface Verdict {
 
 const TOP = 16
 
-/** Orders the candidates by how well they explain the sound. Empty if none of them stands out. */
-export function listen(samples: Float32Array, rate: number, candidates: number[], error: number): { best?: Verdict; all: Verdict[] } {
+/** How far each tone of a recording stands out from the tones around it. */
+export interface Tones {
+  clear: Float64Array
+  /** From one tone to the next, in Hz. */
+  width: number
+  rate: number
+}
+
+export function tones(samples: Float32Array, rate: number): Tones {
   const size = 2 ** Math.ceil(Math.log2(samples.length * 2))
   const [re, im] = [new Float64Array(size), new Float64Array(size)]
   samples.forEach((v, i) => (re[i] = v * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / samples.length))))
@@ -36,6 +43,11 @@ export function listen(samples: Float32Array, rate: number, candidates: number[]
     const spread = near[Math.floor(near.length * 0.84)]! - middle || 1
     for (let i = at; i < Math.min(power.length, at + reach); i++) clear[i] = (power[i]! - middle) / spread
   }
+  return { clear, width, rate }
+}
+
+/** Orders the candidates by how well they explain the sound. `best` is missing if none of them stands out. */
+export function listen({ clear, width, rate }: Tones, candidates: number[], error: number): { best?: Verdict; all: Verdict[] } {
   const ladder = (f: number) => {
     const steps: number[] = []
     for (let k = 1; k <= TOP && k * f < rate / 2.2; k++) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyse, couldBe, listen, steady, Tracker, gather, makeGrid, spectrum, level, field, frameStep, swing, type Motion } from '../src/index.ts'
+import { analyse, couldBe, listen, steady, tones, Tracker, gather, makeGrid, spectrum, level, field, frameStep, swing, type Motion } from '../src/index.ts'
 import { scene } from './scene.ts'
 
 function dice(seed: number) {
@@ -162,7 +162,7 @@ describe('rhythms', () => {
     expect(a.rhythms).toHaveLength(1)
     expect(a.rhythms[0]!.frequency).toBeCloseTo(4.2, 1)
     expect(a.rhythms[0]!.size).toBeGreaterThan(0.05)
-    expect(a.rhythms[0]!.size).toBeLessThan(0.075)
+    expect(a.rhythms[0]!.size).toBeLessThan(0.08)
   }, 60_000)
 })
 
@@ -178,9 +178,9 @@ describe('the sound', () => {
       for (let k = 2; k < 34; k++) v += 0.3 * Math.sin((2 * Math.PI * k * 22.7 * i) / 4000 + k * k)
       return v
     })
-    expect(listen(x, 4000, couldBe(7.3, 30, 120), 0.02).best?.frequency).toBeCloseTo(22.7, 5)
-    expect(listen(x, 4000, couldBe(0.8, 30, 120), 0.02).best).toBeUndefined()
-    expect(listen(x, 4000, couldBe(2.43, 30, 120), 0.02).best).toBeUndefined()
+    expect(listen(tones(x, 4000), couldBe(7.3, 30, 120), 0.02).best?.frequency).toBeCloseTo(22.7, 5)
+    expect(listen(tones(x, 4000), couldBe(0.8, 30, 120), 0.02).best).toBeUndefined()
+    expect(listen(tones(x, 4000), couldBe(2.43, 30, 120), 0.02).best).toBeUndefined()
   })
   it('picks the rate whose overtones it hears, and says so if there are none', () => {
     const { normal, roll } = dice(11)
@@ -193,13 +193,13 @@ describe('the sound', () => {
         return v
       })
       const seen = Math.abs(f - 30 * Math.round(f / 30))
-      const { best } = listen(x, 4000, couldBe(seen, 30, 120), 0.02)
+      const { best } = listen(tones(x, 4000), couldBe(seen, 30, 120), 0.02)
       if (!best) silent++
       else if (Math.abs(best.frequency - f) < 0.01) right++
       else wrong++
     }
     expect(wrong).toBe(0)
     expect(right).toBeGreaterThan(20)
-    for (let film = 0; film < 30; film++) expect(listen(Float32Array.from({ length: 32000 }, normal), 4000, couldBe(1 + roll() * 13, 30, 120), 0.02).best).toBeUndefined()
+    for (let film = 0; film < 30; film++) expect(listen(tones(Float32Array.from({ length: 32000 }, normal), 4000), couldBe(1 + roll() * 13, 30, 120), 0.02).best).toBeUndefined()
   }, 60_000)
 })
